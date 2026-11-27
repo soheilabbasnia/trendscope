@@ -17,12 +17,6 @@
   "vars": {
     "PROJECT_NAME": "TrendScope",
     "TIMEZONE": "Asia/Tehran",
-    "DEBUG": "true"
-  },
-  "triggers": {
-    "crons": [
-      "0 */12 * * *",
-      "30 3 * * 1,5"
-    ]
+    "DEBUG": "false"
   }
 }

@@ -15,24 +15,24 @@ const loginAttempts = new Map<string, { count: number; blockedUntil: number }>()
 
 export default {
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
-    const url = new URL(request.url);
-
-    // Security check: Origin validation on POST requests
-    if (request.method === 'POST' && !isOriginAllowed(request)) {
-      return addSecurityHeaders(
-        new Response(JSON.stringify({ ok: false, error: 'درخواست غیرمجاز (CSRF)' }), {
-          status: 403,
-          headers: { 'Content-Type': 'application/json' },
-        })
-      );
-    }
-
-    const response = await handleRequest(request, env, ctx, url);
-    return addSecurityHeaders(response);
+    return new Response(
+      JSON.stringify({
+        status: 'maintenance',
+        message: 'TrendScope is currently down for maintenance. All API connections and scheduled tasks are disabled.',
+      }),
+      {
+        status: 503,
+        headers: {
+          'Content-Type': 'application/json; charset=utf-8',
+          'Retry-After': '3600',
+        },
+      }
+    );
   },
 
   async scheduled(event: ScheduledEvent, env: Env, ctx: ExecutionContext): Promise<void> {
-    ctx.waitUntil(handleScheduledEvent(event, env));
+    // Crons and background pipelines disabled during maintenance
+    return;
   },
 };
 
